@@ -1,7 +1,19 @@
-# Quiz API
+<div align="center">
 
-A Django REST Framework (DRF) backend for managing quizzes.
-Supports time-limited attempts, multiple-choice questions, student submissions, and educator quiz creation.
+# 📝 Quiz API
+
+**A Django REST backend for creating and taking time-limited quizzes**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-A30000?style=for-the-badge&logo=django&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+*Capstone project, ALX Back-End Web Development*
+
+</div>
+
+Educators create quizzes with timed attempts. Students take them, submit answers, and get scored automatically.
 
 ---
 
