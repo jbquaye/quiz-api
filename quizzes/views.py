@@ -14,7 +14,7 @@ from .serializers import (
     StudentAnswerSerializer,
     QuizAttemptSerializer,
 )
-from .permissions import IsEducator
+from .permissions import IsEducator, IsStudent
 
 
 # Educator: Create quiz
@@ -100,7 +100,7 @@ class QuizDetailView(generics.RetrieveAPIView):
     ]
 )
 class SubmitQuizView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsStudent]
 
     def post(self, request, quiz_id):
         try:
