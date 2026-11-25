@@ -68,6 +68,51 @@ class QuizDetailView(generics.RetrieveAPIView):
     permission_classes = [IsAuthenticated]
 
 
+@extend_schema(
+    summary="Start a quiz",
+    description="Starts the timer for the student's attempt. Call this before submitting answers.",
+    request=None,
+    responses={
+        201: {
+            "type": "object",
+            "properties": {
+                "message": {"type": "string"},
+                "started_at": {"type": "string"},
+            },
+        },
+        400: {"description": "Quiz already started"},
+        404: {"description": "Quiz not found"},
+    },
+    tags=["Attempts"],
+)
+class StartQuizView(APIView):
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def post(self, request, quiz_id):
+        try:
+            quiz = Quiz.objects.get(id=quiz_id)
+        except Quiz.DoesNotExist:
+            return Response(
+                {"detail": "Quiz not found."},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        attempt, created = QuizAttempt.objects.get_or_create(
+            student=request.user,
+            quiz=quiz,
+        )
+
+        if not created:
+            return Response(
+                {"detail": "You have already started this quiz."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        return Response(
+            {"message": "Quiz started", "started_at": attempt.started_at},
+            status=status.HTTP_201_CREATED
+        )
+
 # Student: Attempt and submit quiz (time-limited)
 @extend_schema(
     summary="Submit quiz answers",
@@ -98,7 +143,7 @@ class QuizDetailView(generics.RetrieveAPIView):
             type=int
         )
     ]
-)
+)    
 class SubmitQuizView(APIView):
     permission_classes = [IsAuthenticated, IsStudent]
 
