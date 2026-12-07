@@ -156,12 +156,14 @@ class SubmitQuizView(APIView):
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        # Get or create attempt
-        attempt, created = QuizAttempt.objects.get_or_create(
-            student=request.user,
-            quiz=quiz,
-            defaults={'started_at': timezone.now()}
-        )
+        # The student must have started the quiz first
+        try:
+            attempt = QuizAttempt.objects.get(student=request.user, quiz=quiz)
+        except QuizAttempt.DoesNotExist:
+            return Response(
+                {"detail": "You must start this quiz before submitting."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
         # Enforce time limit
         if quiz.duration_minutes > 0:
