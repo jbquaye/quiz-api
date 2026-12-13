@@ -165,6 +165,13 @@ class SubmitQuizView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+        # A finished attempt cannot be submitted again
+        if attempt.completed_at is not None:
+            return Response(
+                {"detail": "You have already submitted this quiz."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         # Enforce time limit
         if quiz.duration_minutes > 0:
             end_time = attempt.started_at + timezone.timedelta(
@@ -182,6 +189,12 @@ class SubmitQuizView(APIView):
         answers_data = request.data.get('answers', [])
         serializer = StudentAnswerSerializer(data=answers_data, many=True)
         serializer.is_valid(raise_exception=True)
+
+        if not answers_data:
+            return Response(
+                {"detail": "No answers were submitted."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
         for ans_data in serializer.validated_data:
             StudentAnswer.objects.update_or_create(
