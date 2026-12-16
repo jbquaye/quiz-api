@@ -62,8 +62,9 @@ Authorization: Bearer <access_token>
 | POST | `/api/quizzes/create/` | Create a quiz | Educators |
 | GET | `/api/quizzes/` | List quizzes | Authenticated |
 | GET | `/api/quizzes/<quiz_id>/` | Retrieve a quiz | Authenticated |
-| POST | `/api/quizzes/<quiz_id>/submit/` | Submit answers | Authenticated |
-| GET | `/api/attempts/` | Your attempt history | Authenticated |
+| POST | `/api/quizzes/<quiz_id>/start/` | Start a quiz (timer begins) | Students |
+| POST | `/api/quizzes/<quiz_id>/submit/` | Submit answers (once, within the time limit) | Students |
+| GET | `/api/attempts/` | Your attempt history | Students |
 
 ### Examples
 
@@ -74,6 +75,12 @@ Authorization: Bearer <access_token>
   "email": "kofi@test.com",
   "password": "thefreshboy123",
   "role": "student"
+}
+{
+  "username": "educator1",
+  "email": "educator1@test.com",
+  "password": "theuglyboy123",
+  "role": "educator"
 }
 ```
 
@@ -136,11 +143,17 @@ Then open `http://127.0.0.1:8000/api/docs/`.
 
 ## 🛣️ Roadmap
 
-- [ ] Dedicated "start quiz" endpoint so the timer begins before submission
-- [ ] Restrict each student to one submission per quiz
-- [ ] Enforce student-only submission
-- [ ] Add automated tests
+- [x] Dedicated "start quiz" endpoint so the timer begins before submission
+- [x] Restrict each student to one submission per quiz
+- [x] Enforce student-only submission
+- [x] Add automated tests
 
+---
+
+## ✅ Running Tests
+```
+python manage.py test
+```
 ---
 
 ## 📄 License

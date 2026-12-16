@@ -3,6 +3,7 @@ from .views import (
     QuizCreateView,
     QuizListView,
     QuizDetailView,
+    StartQuizView,
     SubmitQuizView,
     QuizAttemptHistoryView,
 )
@@ -16,6 +17,9 @@ urlpatterns = [
 
     # Educator: Create a new quiz
     path('quizzes/create/', QuizCreateView.as_view(), name='quiz-create'),
+
+    # Student: Start a quiz (the timer begins here)
+    path('quizzes/<int:quiz_id>/start/', StartQuizView.as_view(), name='start-quiz'),
 
     # Student: Submit or attempt a quiz (time-limited)
     path('quizzes/<int:quiz_id>/submit/', SubmitQuizView.as_view(), name='submit-quiz'),

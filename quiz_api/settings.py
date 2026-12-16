@@ -28,7 +28,7 @@ environ.Env.read_env(BASE_DIR / ".env")
 
 
 # SECURITY
-SECRET_KEY = env("SECRET_KEY", default="unsafe-secret-key")
+SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
 
 ALLOWED_HOSTS = [
