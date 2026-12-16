@@ -15,6 +15,7 @@ from .serializers import (
     QuizAttemptSerializer,
 )
 from .permissions import IsEducator, IsStudent
+from datetime import timedelta
 
 
 # Educator: Create quiz
@@ -174,7 +175,7 @@ class SubmitQuizView(APIView):
 
         # Enforce time limit
         if quiz.duration_minutes > 0:
-            end_time = attempt.started_at + timezone.timedelta(
+            end_time = attempt.started_at + timedelta(
                 minutes=quiz.duration_minutes
             )
             if timezone.now() > end_time:
