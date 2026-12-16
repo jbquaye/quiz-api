@@ -132,8 +132,9 @@ class StartQuizView(APIView):
                 "completed_at": {"type": "string"},
             }
         },
-        403: {"description": "Time expired"},
-        403: {"description": "Quiz not found"},
+        400: {"description": "Quiz not started, already submitted, or no answers sent"},
+        403: {"description": "Not a student, or time is up"},
+        404: {"description": "Quiz not found"},
     },
     tags=["Attempts"],
     parameters=[
