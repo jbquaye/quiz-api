@@ -92,3 +92,10 @@ class QuizRulesTests(APITestCase):
         self.assertEqual(r.status_code, status.HTTP_200_OK)
         answer = r.data["questions"][0]["answers"][0]
         self.assertNotIn("is_correct", answer)
+
+    def test_educator_cannot_see_attempt_history(self):
+        self.client.force_authenticate(user=self.educator)
+        r = self.client.get("/api/attempts/")
+        self.assertEqual(r.status_code, status.HTTP_403_FORBIDDEN)
+
+    

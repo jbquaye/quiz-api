@@ -234,7 +234,7 @@ class SubmitQuizView(APIView):
 )
 class QuizAttemptHistoryView(generics.ListAPIView):
     serializer_class = QuizAttemptSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated,IsStudent]
 
     def get_queryset(self):
         return QuizAttempt.objects.filter(student=self.request.user)
